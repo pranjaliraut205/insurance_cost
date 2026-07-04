@@ -1,90 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Login | InsuranceAI</title>
-    <link rel="stylesheet" href="login.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | InsuranceAI</title>
+
+<link rel="stylesheet" href="/frontend/login.css">
+
 </head>
+
 <body class="auth-page">
 
-    <div class="auth-container">
-        <h2>InsuranceAI</h2>
-        <h3>Welcome Back</h3>
-        <p>Login to predict your insurance cost</p>
+<div class="auth-container">
 
-        <form id="loginForm">
+    <h2>InsuranceAI</h2>
+    <h3>Welcome Back</h3>
+    <p>Login to predict your insurance cost</p>
 
-            <div class="input-group">
-                <label>Email Address</label>
-                <input type="email" id="email" placeholder="Enter your email" required>
-            </div>
+    <form id="loginForm">
 
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="password" placeholder="Enter your password" required>
-            </div>
+        <div class="input-group">
+            <label>Email Address</label>
 
-            <p id="message" class="message-box"></p>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+        </div>
 
-            <a href="#" id="loginBtn" class="btn-primary full-width">
-    Login
-</a>
+        <div class="input-group">
+            <label>Password</label>
 
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+        </div>
 
-        </form>
+        <p id="message" class="message-box"></p>
 
-        <p class="switch-text">
-            Don’t have an account? <a href="signup.html">Sign Up</a>
-        </p>
+        <button
+            type="submit"
+            class="btn-primary full-width"
+            id="loginBtn"
+        >
+            Login
+        </button>
 
-        <p class="home-link">
-            <a href="main.html">← Back to Home</a>
-        </p>
-    </div>
+    </form>
+
+    <p class="switch-text">
+        Don’t have an account?
+        <a href="/frontend/signup.html">
+            Sign Up
+        </a>
+    </p>
+
+    <p class="home-link">
+        <a href="/frontend/main.html">
+            ← Back to Home
+        </a>
+    </p>
+
+</div>
+
 
 <script>
-let attemptsLeft = 3;
 
-document.getElementById("loginBtn").addEventListener("click", function(e) {
-    e.preventDefault();
+document
+.getElementById("loginForm")
+.addEventListener("submit", async function(e){
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-    const messageBox = document.getElementById("message");
+e.preventDefault();
 
-    const storedEmail = localStorage.getItem("storedEmail");
-    const storedPassword = localStorage.getItem("storedPassword");
-    const storedName = localStorage.getItem("userName");
+const email =
+document.getElementById("email")
+.value
+.trim();
 
-    if (!email || !password) {
-        messageBox.textContent = "Please fill in all fields.";
-        messageBox.style.color = "red";
-        return;
-    }
+const password =
+document.getElementById("password")
+.value
+.trim();
 
-    if (!storedEmail || !storedPassword) {
-        messageBox.innerHTML = "No account found. <a href='signup.html'>Sign up first</a>";
-        messageBox.style.color = "red";
-        return;
-    }
+const messageBox =
+document.getElementById("message");
 
-    if (email === storedEmail && password === storedPassword) {
-        messageBox.style.color = "green";
-        messageBox.textContent = "Login successful! Welcome " + storedName;
+messageBox.textContent="";
 
-        localStorage.setItem("isLoggedIn", "true");
+if(!email || !password){
 
-        setTimeout(() => {
-            window.location.href = "main.html";
-        }, 1000);
-    } else {
-        attemptsLeft--;
-        messageBox.style.color = "red";
-        messageBox.textContent = "Invalid credentials. " + attemptsLeft + " attempts left.";
-    }
+messageBox.style.color="red";
+messageBox.textContent=
+"Please enter email and password";
+
+return;
+
+}
+
+try{
+
+const response =
+await fetch(
+"http://127.0.0.1:8000/login",
+{
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+email:email,
+password:password
+
+})
+
 });
-</script>
 
+const data =
+await response.json();
+
+if(response.ok && data.success){
+
+localStorage.setItem(
+"isLoggedIn",
+"true"
+);
+
+localStorage.setItem(
+"userRole",
+(data.role || "").toLowerCase()
+);
+
+localStorage.setItem(
+"userName",
+data.fullname || ""
+);
+
+localStorage.setItem(
+"userEmail",
+email
+);
+
+messageBox.style.color="green";
+
+messageBox.textContent=
+"Login successful";
+
+setTimeout(()=>{
+
+if(
+(data.role || "")
+.toLowerCase()
+==="admin"
+){
+
+window.location.href=
+"/frontend/admin.html";
+
+}else{
+
+window.location.href=
+"/frontend/main.html";
+
+}
+
+},800);
+
+}else{
+
+messageBox.style.color=
+"red";
+
+messageBox.textContent=
+data.message ||
+"Invalid email or password";
+
+}
+
+}catch(error){
+
+console.log(error);
+
+messageBox.style.color=
+"red";
+
+messageBox.textContent=
+"Server error";
+
+}
+
+});
+
+</script>
 
 </body>
 </html>

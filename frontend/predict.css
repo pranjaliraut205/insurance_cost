@@ -8,7 +8,7 @@
 /* ===== BODY ===== */
 body {
     font-family: 'Segoe UI', sans-serif;
-    background: url("all_images/predict_bg.png") no-repeat center center/cover;
+    background: url("/frontend/all_images/predict_bg.png") no-repeat center center/cover;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -24,25 +24,49 @@ body {
     box-shadow: 0 2px 12px rgba(0,0,0,0.08);
 }
 
-.logo {
+.navbar h2 {
     color: #0d3b8e;
 }
 
-.navbar ul {
-    list-style: none;
+/* ===== NAVBAR BUTTONS ===== */
+.nav-buttons {
     display: flex;
-    gap: 35px;
+    gap: 10px;
+    align-items: center;
 }
 
-.navbar ul li a {
-    text-decoration: none;
-    color: #0d3b8e;
+/* HOME BUTTON */
+.home-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
     font-weight: 600;
     transition: 0.3s;
 }
 
-.navbar ul li a:hover {
-    color: #2e7d32;
+.home-btn:hover {
+    background: #1f8035;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b02a37;
 }
 
 /* ===== HERO ===== */
@@ -61,7 +85,7 @@ body {
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;  /* vertical center */
+    align-items: center;
     gap: 50px;
     padding: 20px;
 }
@@ -70,7 +94,7 @@ body {
 .form-card {
     background: rgba(255,255,255,0.95);
     padding: 30px 28px;
-    width: 380px;
+    width: 450px;
     border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
@@ -80,90 +104,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* INPUTS */
-.form-card input,
-.form-card select {
-    width: 100%;
-    padding: 12px;
-    margin-top: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.form-card input:focus,
-.form-card select:focus {
-    border-color: #0d3b8e;
-    outline: none;
-}
-
-/* BUTTON */
-.form-card button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 18px;
-    background: #2e7d32;
-    color: white;
-    border: none;
-    font-size: 15px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.form-card button:hover {
-    background: #1b5e20;
-}
-
-/* ===== RESULT CARD ===== */
-.result-card {
-    background: rgba(255,255,255,0.95);
-    padding: 40px 30px;
-    width: 320px;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-}
-
-.result-card h2 {
-    color: #0d3b8e;
-}
-
-.price {
-    font-size: 42px;
-    color: #2e7d32;
-    margin: 25px 0;
-    font-weight: bold;
-}
-
-.result-card p {
-    color: #666;
-    font-size: 14px;
-}
-
-/* ===== ERROR TEXT ===== */
-.error {
-    color: red;
-    font-size: 12px;
-    height: 14px;
-    display: block;
-}
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 900px) {
-    .main-container {
-        flex-direction: column;
-        gap: 30px;
-    }
-}
-
-
-
-
-
-
-/* FORM ROW LAYOUT */
+/* ===== FORM ROW ===== */
 .form-row {
     display: flex;
     align-items: center;
@@ -195,4 +136,95 @@ body {
     border-color: #0d3b8e;
     box-shadow: 0 0 5px rgba(13,59,142,0.2);
     outline: none;
+}
+
+/* PREDICT BUTTON */
+.form-card button[type="button"] {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-card button[type="button"]:hover {
+    background: #1b5e20;
+}
+
+/* ===== RESULT CARD ===== */
+.result-card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px 30px;
+    width: 350px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.result-card h2 {
+    color: #0d3b8e;
+}
+
+.price {
+    font-size: 42px;
+    color: #2e7d32;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+.result-card p {
+    color: #666;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* STATUS TEXT */
+#statusText {
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+/* ===== ERROR TEXT ===== */
+.error {
+    color: red;
+    font-size: 12px;
+    margin-left: 105px;
+    display: block;
+    min-height: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .main-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .form-card,
+    .result-card {
+        width: 95%;
+    }
+
+    .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-row label {
+        width: 100%;
+    }
+
+    .error {
+        margin-left: 0;
+    }
 }

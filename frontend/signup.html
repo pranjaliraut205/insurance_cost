@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Sign Up | InsuranceAI</title>
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/frontend/login.css">
 </head>
 <body class="auth-page">
 
@@ -39,78 +39,61 @@
         </form>
 
         <p class="switch-text">
-            Already have an account? <a href="login.html">Login</a>
+            Already have an account? <a href="/frontend/login.html">Login</a>
         </p>
 
         <p class="home-link">
-            <a href="main.html">← Back to Home</a>
+            <a href="/frontend/main.html">← Back to Home</a>
         </p>
     </div>
 
 <script>
-document.getElementById("signupForm").addEventListener("submit", function(e) {
+document.getElementById("signupForm").addEventListener("submit", async function(e) {
+
     e.preventDefault();
 
-    const nameInput = document.getElementById("fullname");
-    const emailInput = document.getElementById("email");
-    const passInput = document.getElementById("password");
+    const fullname = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
     const messageBox = document.getElementById("message");
 
-    const fullname = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passInput.value;
+    try {
 
-    // Reset
-    messageBox.textContent = "";
-    messageBox.style.color = "red";
-    nameInput.style.border = "1px solid #cbd5e1";
-    emailInput.style.border = "1px solid #cbd5e1";
-    passInput.style.border = "1px solid #cbd5e1";
+        const response = await fetch("http://127.0.0.1:8000/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                fullname,
+                email,
+                password
+            })
+        });
 
-    // Name validation
-    if (fullname.length < 3) {
-        messageBox.textContent = "Full name must be at least 3 characters.";
-        nameInput.style.border = "2px solid red";
-        return;
+        const data = await response.json();
+
+        if(data.success){
+
+            messageBox.style.color = "green";
+            messageBox.textContent = data.message;
+
+            setTimeout(() => {
+                window.location.href = "/frontend/login.html";
+            }, 1500);
+
+        } else {
+
+            messageBox.style.color = "red";
+            messageBox.textContent = data.message;
+        }
+
+    } catch(error){
+
+        messageBox.style.color = "red";
+        messageBox.textContent = "Server error.";
     }
-
-    // Email validation
-    if (!email.includes("@") || !email.includes(".")) {
-        messageBox.textContent = "Please enter a valid email address.";
-        emailInput.style.border = "2px solid red";
-        return;
-    }
-
-    // Password rules
-    if (password.length < 8) {
-        messageBox.textContent = "Password must be at least 8 characters.";
-        passInput.style.border = "2px solid red";
-        return;
-    }
-
-    if (!/\d/.test(password)) {
-        messageBox.textContent = "Password must contain at least one number.";
-        passInput.style.border = "2px solid red";
-        return;
-    }
-
-    if (!/[!@#$%^&*(),.?\":{}|<>]/.test(password)) {
-        messageBox.textContent = "Password must contain at least one symbol.";
-        passInput.style.border = "2px solid red";
-        return;
-    }
-
-    // Save data
-    localStorage.setItem("storedEmail", email);
-    localStorage.setItem("storedPassword", password);
-    localStorage.setItem("userName", fullname);
-
-    messageBox.style.color = "green";
-    messageBox.textContent = "Account created successfully! Redirecting to login...";
-
-    setTimeout(() => {
-        window.location.href = "login.html";
-    }, 1500);
 });
 </script>
 

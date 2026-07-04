@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#f4f8fc;
+}
+
+/* NAVBAR */
+.navbar{
+    background:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.navbar h2{
+    color:#0d3b8e;
+}
+
+.logout-btn{
+    background:#0d3b8e;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.logout-btn:hover{
+    background:#082b6b;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    margin:30px auto;
+}
+
+/* CARDS */
+.stats{
+    display:flex;
+    gap:25px;
+    margin-bottom:30px;
+}
+
+.card{
+    flex:1;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    text-align:center;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.3s;
+}
+
+.card h3{
+    color:#0d3b8e;
+    margin-bottom:10px;
+}
+
+.card h1{
+    color:#2e7d32;
+    font-size:40px;
+}
+
+/* HISTORY SECTION */
+.history-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.history-card h3{
+    color:#0d3b8e;
+    margin-bottom:20px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0d3b8e;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#f7f9fc;
+}
+
+tr:hover{
+    background:#e8f0ff;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.delete-btn:hover{
+    background:#b52a37;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>Admin Dashboard</h2>
+
+    <button class="logout-btn" onclick="logout()">
+        Logout
+    </button>
+
+</div>
+
+<div class="container">
+
+    <div class="stats">
+
+       <div class="card" onclick="openUsersPage()">
+
+    <h2>Total Users</h2>
+
+    <h1 id="totalUsers">0</h1>
+
+</div>
+
+        <div class="card">
+            <h3>Total Predictions</h3>
+            <h1 id="totalPredictions">0</h1>
+        </div>
+
+    </div>
+
+    <!-- Prediction History -->
+
+    <div class="history-card">
+
+        <h3>Prediction History</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Cost</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable"></tbody>
+
+        </table>
+
+    </div>
+
+  
+
+
+</div>
+
+<script>
+
+// Admin access check
+if(localStorage.getItem("userRole")!=="admin"){
+    window.location.href="/frontend/login.html";
+}
+
+// Load dashboard
+async function loadAdminData(){
+
+try{
+
+const response =
+await fetch(
+"http://127.0.0.1:8000/admin-data"
+);
+
+const data =
+await response.json();
+
+document.getElementById(
+"totalUsers"
+).innerText =
+data.total_users || 0;
+
+document.getElementById(
+"totalPredictions"
+).innerText =
+data.total_predictions || 0;
+
+const table =
+document.getElementById(
+"historyTable"
+);
+
+table.innerHTML="";
+
+if(data.history.length===0){
+
+table.innerHTML=`
+<tr>
+<td colspan="8">
+No prediction history
+</td>
+</tr>
+`;
+
+return;
+
+}
+
+data.history.forEach(item=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${item.id}</td>
+
+<td>${item.fullname}</td>
+
+<td>${item.email}</td>
+
+<td>${item.age}</td>
+
+<td>${item.gender}</td>
+
+<td>
+₹${Number(
+item.predicted_cost
+).toFixed(2)}
+</td>
+
+<td>${item.date}</td>
+
+<td>
+
+<button
+class="delete-btn"
+onclick="deleteHistory(${item.id})"
+>
+
+Delete
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}catch(error){
+
+console.log(error);
+
+alert(
+"Unable to load dashboard"
+);
+
+}
+
+}
+
+
+// Delete prediction
+async function deleteHistory(id){
+
+const confirmDelete =
+confirm(
+"Delete this prediction?"
+);
+
+if(!confirmDelete)
+return;
+
+try{
+
+const response =
+await fetch(
+
+`http://127.0.0.1:8000/delete-history/${id}`,
+
+{
+method:"DELETE"
+}
+
+);
+
+const result =
+await response.json();
+
+if(response.ok){
+
+alert(
+"Deleted successfully"
+);
+
+loadAdminData();
+
+}
+else{
+
+alert(
+result.message ||
+"Delete failed"
+);
+
+}
+
+}catch(error){
+
+console.log(error);
+
+alert(
+"Server error"
+);
+
+}
+
+}
+
+
+// Open users page
+function openUsersPage(){
+
+window.location.href=
+"/frontend/registered_users.html";
+
+}
+
+
+// Logout
+function logout(){
+
+localStorage.clear();
+
+window.location.href=
+"/frontend/login.html";
+
+}
+
+
+// Load page
+window.onload=
+function(){
+
+loadAdminData();
+
+};
+
+</script>
+
+</body>
+</html>

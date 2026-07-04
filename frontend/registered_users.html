@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Registered Users</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef3f8;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+}
+
+h1{
+color:#0b3b91;
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#123f93;
+color:white;
+padding:15px;
+
+}
+
+td{
+
+padding:14px;
+border-bottom:1px solid #ddd;
+
+}
+
+.back{
+
+padding:10px 20px;
+
+background:#123f93;
+
+color:white;
+
+border:none;
+
+cursor:pointer;
+
+margin-bottom:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<button
+class="back"
+onclick="goBack()"
+>
+
+← Dashboard
+
+</button>
+
+<div class="container">
+
+<h1>Registered Users</h1>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Full Name</th>
+
+<th>Email</th>
+
+<th>Role</th>
+
+</tr>
+
+</thead>
+
+<tbody id="userTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+async function loadUsers(){
+
+try{
+
+const response =
+await fetch(
+"http://127.0.0.1:8000/users"
+);
+
+const users =
+await response.json();
+
+const table =
+document.getElementById(
+"userTable"
+);
+
+table.innerHTML="";
+
+users.forEach(user=>{
+
+table.innerHTML+=`
+
+<tr>
+
+<td>${user.id}</td>
+
+<td>${user.fullname}</td>
+
+<td>${user.email}</td>
+
+<td>${user.role}</td>
+
+</tr>
+
+`;
+
+});
+
+}
+catch{
+
+alert(
+"Cannot load users"
+);
+
+}
+
+}
+
+function goBack(){
+
+window.location.href=
+"/frontend/admin.html";
+
+}
+
+loadUsers();
+
+</script>
+
+</body>
+
+</html>

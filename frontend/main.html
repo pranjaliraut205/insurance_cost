@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <title>Insurance Cost Prediction System</title>
-  <link rel="stylesheet" href="main.css">
+  <!-- Updated CSS path -->
+  <link rel="stylesheet" href="/frontend/main.css">
 </head>
+
+
 <body>
 
 <!-- ===== NAVBAR ===== -->
@@ -12,58 +15,101 @@
   <div class="logo">InsuranceAI</div>
 
   <nav>
-    <a href="main.html">Home</a> 
-    <a href="predict.html">Predict</a>
-    <a href="about.html">About</a>
-    <a href="feedback.html">Feedback</a>
-    <a href="login.html" class="login-btn">Login</a>
-    <a href="signup.html" class="signup-btn">Sign Up</a>
+    <a href="/frontend/main.html">Home</a> 
+    <a href="/frontend/predict.html">Predict</a>
+    <a href="/frontend/about.html">About</a>
+    <a href="/frontend/feedback.html">Feedback</a>
+    <a href="/frontend/login.html" class="login-btn" id="loginLink">Login</a>
+
+<a href="/frontend/signup.html" class="signup-btn" id="signupLink">Sign Up</a>
+
+<a href="/frontend/admin.html"
+   class="signup-btn"
+   id="adminLink"
+   style="display:none;">
+   Admin Panel
+</a>
+
+<a href="#"
+   class="login-btn"
+   id="logoutBtn"
+   style="display:none;">
+   Logout
+</a>
   </nav>
 </header>
 
 <!-- ===== HERO SECTION ===== -->
 <section class="hero">
   <div class="hero-text">
-    <h1>Welcome to <br><span>Insurance Cost Prediction System</span></h1>
+    <h1>Welcome to Medical <br><span>Insurance Cost Prediction System</span></h1>
     <p>Predict your medical insurance cost using Machine Learning</p>
 
     <div class="buttons">
-      <a href="predict.html" class="btn-primary">Predict Now</a>
-      
+      <a href="/frontend/predict.html" class="btn-primary">Predict Now</a>
     </div>
   </div>
 
   <div class="hero-image">
-    <img src="all_images/insurance.jpg" alt="Insurance Illustration">
+    <!-- Updated image path -->
+    <img src="/frontend/all_images/insurance.jpg" alt="Insurance Illustration">
   </div>
 </section>
 
 <!-- ===== FEATURES ===== -->
 <section class="features">
   <div class="card">
-    <img src="all_images/first.png" alt="Accurate Prediction">
+    <img src="/frontend/all_images/first.png" alt="Accurate Prediction">
     <h3>Accurate Prediction</h3>
     <p>Get precise estimates based on your personal and medical details.</p>
   </div>
 
   <div class="card">
-    <img src="all_images/comp.png" alt="Machine Learning Model">
+    <img src="/frontend/all_images/comp.png" alt="Machine Learning Model">
     <h3>Machine Learning Model</h3>
     <p>Utilizing advanced ML algorithms for reliable predictions.</p>
   </div>
 
   <div class="card">
-    <img src="all_images/clock.png" alt="Fast Estimate">
+    <img src="/frontend/all_images/clock.png" alt="Fast Estimate">
     <h3>Fast & Easy Estimate</h3>
     <p>Quick insurance cost estimation in a few seconds.</p>
   </div>
 </section>
-
 
 <!-- ===== FOOTER ===== -->
 <footer>
   <p>Powered by Machine Learning | © 2026 Insurance Cost Prediction System</p>
 </footer>
 
+<!-- Optional JS -->
+<script>
+
+const isLoggedIn = localStorage.getItem("isLoggedIn");
+const role = localStorage.getItem("userRole");
+
+if(isLoggedIn === "true"){
+
+    document.getElementById("loginLink").style.display="none";
+    document.getElementById("signupLink").style.display="none";
+
+    document.getElementById("logoutBtn").style.display="inline-block";
+
+    if(role === "admin"){
+
+        document.getElementById("adminLink").style.display="inline-block";
+    }
+}
+
+document.getElementById("logoutBtn").addEventListener("click",function(){
+
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("userName");
+
+    window.location.reload();
+});
+
+</script>
 </body>
 </html>

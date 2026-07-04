@@ -10,7 +10,7 @@ body.auth-page {
         rgba(15, 23, 42, 0.75),
         rgba(15, 23, 42, 0.75)
     ),
-    url("all_images/insurance.jpg");
+    url("/frontend/all_images/insurance.jpg");
 
     background-size: cover;
     background-position: center;

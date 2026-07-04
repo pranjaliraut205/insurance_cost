@@ -3,103 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <title>Predict Insurance Cost</title>
-
-    <link rel="stylesheet" href="predict.css">
+    <link rel="stylesheet" href="/frontend/predict.css">
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar">
-    <h2 class="logo">InsuranceAI</h2>
-    <ul>
-        <li><a href="main.html">Home</a></li>
-        <li><a href="feedback.html">Feedback</a></li>
-        <li><a href="about.html">About</a></li> 
-    </ul>
-</nav>
+    <!-- NAVBAR -->
+    <div class="navbar">
 
-<!-- HERO -->
-<section class="hero">
-    <h1>Insurance Cost Prediction</h1>
-    
-</section>
+        <h2>InsuranceAI</h2>
 
-<!-- MAIN -->
-<div class="main-container">
+        <div class="nav-buttons">
 
-    <!-- FORM -->
-    <div class="form-card">
-        <h2>Enter Your Details</h2>
+            <button class="home-btn" onclick="goHome()">
+                Home
+            </button>
 
-        <form id="predictForm" onsubmit="return false;">
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
 
-<div class="form-row">
-    <label>Age</label>
-    <input type="number" id="age" min="1" max="100">
-</div>
-<small class="error" id="ageError"></small>
-
-<div class="form-row">
-    <label>Gender</label>
-    <select id="gender">
-        <option disabled selected value="">Select</option>
-        <option value="male">Male</option>
-        <option value="female">Female</option>
-    </select>
-</div>
-<small class="error" id="genderError"></small>
-
-<div class="form-row">
-    <label>BMI</label>
-    <input type="number" id="bmi" step="0.1">
-</div>
-<small class="error" id="bmiError"></small>
-
-<div class="form-row">
-    <label>Children</label>
-    <input type="number" id="children" min="0" max="10">
-</div>
-<small class="error" id="childrenError"></small>
-
-<div class="form-row">
-    <label>Smoker</label>
-    <select id="smoker">
-        <option disabled selected value="">Select</option>
-        <option value="yes">Yes</option>
-        <option value="no">No</option>
-    </select>
-</div>
-<small class="error" id="smokerError"></small>
-
-<div class="form-row">
-    <label>Region</label>
-    <select id="region">
-        <option disabled selected value="">Select</option>
-        <option value="northwest">Northwest</option>
-        <option value="northeast">Northeast</option>
-        <option value="southwest">Southwest</option>
-        <option value="southeast">Southeast</option>
-    </select>
-</div>
-<small class="error" id="regionError"></small>
-
-<button type="button" onclick="validateForm()">Predict Cost</button>
-
-</form>
-
+        </div>
 
     </div>
 
-    <!-- RESULT -->
-    <div class="result-card">
-        <h2>Estimated Cost</h2>
-        <div class="price">₹ 0</div>
-        <p>Prediction will appear here</p>
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Insurance Cost Prediction</h1>
+    </section>
+
+    <!-- MAIN -->
+    <div class="main-container">
+
+        <!-- FORM -->
+        <div class="form-card">
+            <h2>Enter Your Details</h2>
+
+            <form id="predictForm" onsubmit="return false;">
+
+                <!-- NAME -->
+                <div class="form-row">
+                    <label>Name</label>
+                    <input type="text" id="name" readonly>
+                </div>
+                <small class="error" id="nameError"></small>
+
+                <!-- AGE -->
+                <div class="form-row">
+                    <label>Age</label>
+                    <input type="number" id="age" min="1" max="100">
+                </div>
+                <small class="error" id="ageError"></small>
+
+                <!-- GENDER -->
+                <div class="form-row">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option disabled selected value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <small class="error" id="genderError"></small>
+
+                <!-- BMI -->
+                <div class="form-row">
+                    <label>BMI</label>
+                    <input type="number" id="bmi" step="0.1">
+                </div>
+                <small class="error" id="bmiError"></small>
+
+                <!-- CHILDREN -->
+                <div class="form-row">
+                    <label>Children</label>
+                    <input type="number" id="children" min="0" max="10">
+                </div>
+                <small class="error" id="childrenError"></small>
+
+                <!-- SMOKER -->
+                <div class="form-row">
+                    <label>Smoker</label>
+                    <select id="smoker">
+                        <option disabled selected value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                <small class="error" id="smokerError"></small>
+
+                <!-- REGION -->
+                <div class="form-row">
+                    <label>Region</label>
+                    <select id="region">
+                        <option disabled selected value="">Select</option>
+                        <option value="northwest">Northwest</option>
+                        <option value="northeast">Northeast</option>
+                        <option value="southwest">Southwest</option>
+                        <option value="southeast">Southeast</option>
+                    </select>
+                </div>
+                <small class="error" id="regionError"></small>
+
+                <button type="button" onclick="validateForm()">
+                    Predict Cost
+                </button>
+
+            </form>
+        </div>
+
+        <!-- RESULT -->
+        <div class="result-card">
+            <h2>Estimated Cost</h2>
+
+            <div class="price">₹ 0</div>
+
+            <p id="statusText">Prediction will appear here</p>
+
+            <p>
+                <b>Date:</b>
+                <span id="predictionDate">—</span>
+            </p>
+        </div>
+
     </div>
 
-</div>
-<script src="predict.js"></script>
+    <!-- External JS -->
+    <script src="/frontend/predict.js?v=3"></script>
+
+    <!-- Navigation Functions -->
+    <script>
+        function goHome() {
+            window.location.href = "/frontend/main.html";
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "/frontend/login.html";
+        }
+    </script>
 
 </body>
 </html>

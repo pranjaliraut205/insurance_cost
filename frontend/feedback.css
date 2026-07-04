@@ -1,15 +1,11 @@
-/* ================================
-   FEEDBACK PAGE STYLING
-   Project: Insurance Cost Prediction System
-   ================================ */
+
 
 body.feedback-page {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, sans-serif;
 
     /* Dark overlay + background image */
-    background:
-    url("all_images/predict_bg.png");
+   background: url("/frontend/all_images/predict_bg.png");
 
     background-size: cover;
     background-position: center;
@@ -21,9 +17,7 @@ body.feedback-page {
     align-items: center;
 }
 
-/* ================================
-   FEEDBACK CONTAINER
-   ================================ */
+
 .feedback-container {
     background-color: #ffffff;
     width: 420px;
@@ -33,9 +27,7 @@ body.feedback-page {
     text-align: center;
 }
 
-/* ================================
-   HEADINGS & TEXT
-   ================================ */
+
 .feedback-container h2 {
     color: #0f172a;
     margin-bottom: 8px;
@@ -47,9 +39,7 @@ body.feedback-page {
     font-size: 14px;
 }
 
-/* ================================
-   INPUT GROUPS
-   ================================ */
+
 .input-group {
     text-align: left;
     margin-bottom: 20px;
@@ -77,9 +67,6 @@ textarea {
     resize: vertical;
 }
 
-/* ================================
-   SUBMIT BUTTON
-   ================================ */
 button {
     background-color: #2563eb;
     color: #ffffff;
@@ -102,18 +89,14 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* ================================
-   STATUS MESSAGE
-   ================================ */
+
 #statusMsg {
     font-weight: 600;
     margin-bottom: 15px;
     min-height: 20px;
 }
 
-/* ================================
-   BACK TO HOME LINK
-   ================================ */
+
 .home-link {
     margin-top: 20px;
     font-size: 14px;
@@ -129,9 +112,7 @@ button:disabled {
     text-decoration: underline;
 }
 
-/* ================================
-   RESPONSIVE DESIGN
-   ================================ */
+
 @media (max-width: 480px) {
     .feedback-container {
         width: 90%;
